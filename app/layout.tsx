@@ -83,6 +83,10 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1614230913230570');
 fbq('track', 'PageView');`}
         </Script>
+                <Script id="google-tag" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`}
+        </Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-NDDTDSV9" strategy="afterInteractive" />
       </body>
     </html>
   )
