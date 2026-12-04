@@ -160,8 +160,7 @@ ${lineSep}
       const encoded = encodeURIComponent(message)
       const url     = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`
             ;(window as any).fbq?.('track', 'Contact', { value: totalPrice + (form.entrega === "delivery" ? (config?.shippingCost || 0) : 0), currency: 'ARS' })
-      ;(window as any).dataLayer?.push({ ecommerce: null })
-;(window as any).dataLayer?.push({ event: 'pedido_whatsapp', ecommerce: { currency: 'ARS', value: totalPrice + (form.entrega === "delivery" ? (config?.shippingCost || 0) : 0) } })
+      ;(window as any).gtag?.('event', 'pedido_whatsapp', { currency: 'ARS', value: totalPrice + (form.entrega === "delivery" ? (config?.shippingCost || 0) : 0) })
 
       // Open in new tab — works on iPhone Safari, Android Chrome, and desktop
       window.open(url, "_blank", "noopener,noreferrer")
