@@ -68,6 +68,8 @@ export function DeliveryCatalog() {
 
   const handleAddItem = (product: Product) => {
         ;(window as any).fbq?.('track', 'AddToCart', { value: product.price, currency: 'ARS', content_name: product.name })
+    ;(window as any).dataLayer?.push({ ecommerce: null })
+;(window as any).dataLayer?.push({ event: 'add_to_cart', ecommerce: { currency: 'ARS', value: product.price, items: [{ item_name: product.name, price: product.price, quantity: 1 }] } })
     addItem({
       id: product.id,
       name: product.name,
