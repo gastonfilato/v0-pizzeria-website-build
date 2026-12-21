@@ -7,6 +7,7 @@ import { MapPin, Clock, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useBannersContext } from '@/components/banners-provider'
 import { BusinessHours } from '@/components/business-hours'
+import { localImage } from "@/lib/image-map"
 
 export function StoreContent() {
   const { content } = useStore()
@@ -157,7 +158,7 @@ function FeaturedBanner({
     <Link href={href} className="group relative rounded-xl overflow-hidden block">
       <div className="relative w-full aspect-[16/9] sm:aspect-[2/1]">
         <Image
-          src={image}
+          src={localImage(image)}
           alt={title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"

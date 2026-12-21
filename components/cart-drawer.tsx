@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { localImage } from "@/lib/image-map"
 import {
   Sheet,
   SheetContent,
@@ -217,7 +218,7 @@ ${lineSep}
                   >
                     {item.image && (
                       <img
-                        src={item.image}
+                        src={localImage(item.image)}
                         alt={item.name}
                         className="w-14 h-14 rounded-xl object-cover flex-shrink-0 bg-[#F0EBE3]"
                       />

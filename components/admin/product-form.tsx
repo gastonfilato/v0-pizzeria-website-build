@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useStore, type StoreProduct } from "@/lib/store"
+import { localImage } from "@/lib/image-map"
 
 interface Props {
   product?: StoreProduct
@@ -73,7 +74,7 @@ export function ProductForm({ product, onSave, onCancel }: Props) {
         {hasPreview ? (
           <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-admin-bg border border-admin-border">
             <Image
-              src={form.image}
+              src={localImage(form.image)}
               alt="Preview"
               fill
               className="object-cover"
