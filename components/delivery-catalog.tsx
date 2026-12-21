@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { useCart } from "@/lib/cart-context"
 import { useStore } from "@/lib/store"
 import { type Product } from "@/lib/products"
+import { localImage } from "@/lib/image-map"
 
 export function DeliveryCatalog() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -200,7 +201,7 @@ function ProductCard({
       {/* Product Image */}
       <div className="relative w-full aspect-square sm:aspect-[4/3] overflow-hidden bg-muted">
         <Image
-          src={product.image}
+          src={localImage(product.image)}
           alt={product.name}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-300"

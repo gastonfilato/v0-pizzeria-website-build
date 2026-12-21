@@ -7,6 +7,7 @@ import { Plus, Pencil, Trash2, Loader2, AlertCircle, CheckCircle } from 'lucide-
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { localImage } from "@/lib/image-map"
 import {
   Dialog,
   DialogContent,
@@ -274,7 +275,7 @@ export default function ProductsPage() {
                         {product.image ? (
                           <div className="relative w-10 h-10 rounded-md overflow-hidden bg-admin-bg">
                             <Image
-                              src={product.image}
+                              src={localImage(product.image)}
                               alt={product.name}
                               fill
                               className="object-cover"
@@ -409,7 +410,7 @@ export default function ProductsPage() {
               {form.image && (
                 <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden bg-admin-bg border border-admin-border">
                   <Image
-                    src={form.image}
+                    src={localImage(form.image)}
                     alt="Preview"
                     fill
                     className="object-cover"

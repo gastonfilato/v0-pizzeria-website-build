@@ -3,6 +3,7 @@
 import { useBannersContext } from '@/components/banners-provider'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
+import { localImage } from "@/lib/image-map"
 
 interface RealtimeBannerProps {
   bannerKey: string
@@ -30,7 +31,7 @@ export function RealtimeBanner({
 
   // Prioridad: URL de Supabase (realtime) → initialUrl (SSR) → fallback
   // Si el cliente ya cargó banners, usa el de Supabase; si no, usa initialUrl del servidor
-  const imageUrl = banner?.image_url || initialUrl || fallbackUrl
+  const imageUrl = localImage(banner?.image_url || initialUrl || fallbackUrl)
 
   return (
     <div className={cn('relative w-full overflow-hidden bg-[#2C1810]', className)}>

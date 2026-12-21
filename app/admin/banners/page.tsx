@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { useBannersContext, type Banner } from '@/components/banners-provider'
 import { saveBannerUrl } from './actions'
+import { localImage } from "@/lib/image-map"
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -285,7 +286,7 @@ export default function BannersAdminPage() {
                 <div className="relative h-48 bg-[#F5EFE8]">
                   {currentPreview ? (
                     <Image
-                      src={currentPreview}
+                      src={localImage(currentPreview)}
                       alt={PAGE_NAMES[banner.key] ?? banner.key}
                       fill
                       className="object-cover transition-all duration-500"
